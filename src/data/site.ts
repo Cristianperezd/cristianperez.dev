@@ -26,7 +26,7 @@ export const ui = {
     role: "Embedded software engineer",
     description: "Cristian Pérez Díaz, embedded software engineer in Barcelona.",
     lede: [
-      "Embedded software engineer in Barcelona. I write firmware for laser and optical instruments at Radiantis. Before that, bootloaders, signed firmware updates and industrial Ethernet at SCHUNK.",
+      "I write firmware for laser and optical instruments at Radiantis. Before that, bootloaders, signed firmware updates and industrial Ethernet at SCHUNK.",
       "Outside work I build small tools that talk to hardware directly, mostly USB HID devices on my own desk, in Rust.",
     ],
     sections: { projects: "Projects", lab: "Small things", work: "Work", toolbox: "Toolbox", revisions: "Revision history" },
@@ -38,6 +38,12 @@ export const ui = {
     source: "Source",
     theme: { light: "Light", dark: "Dark", label: "Color theme" },
     langLabel: "Language",
+    location: "Barcelona, Spain",
+    entries: (n: number) => `${String(n).padStart(2, "0")} ${n === 1 ? "entry" : "entries"}`,
+    fig: {
+      pinout: "Pinout, top view. Not to scale.",
+      timing: "Timing diagram. A high level means active.",
+    },
     notFound: { title: "Not found", heading: "Nothing at this address.", body: "The page may have moved.", back: "Back to the start" },
     experience: [
       {
@@ -75,7 +81,7 @@ export const ui = {
     role: "Ingeniero de software embebido",
     description: "Cristian Pérez Díaz, ingeniero de software embebido en Barcelona.",
     lede: [
-      "Ingeniero de software embebido en Barcelona. Escribo firmware para instrumentos láser y ópticos en Radiantis. Antes, bootloaders, actualizaciones de firmware firmadas y Ethernet industrial en SCHUNK.",
+      "Escribo firmware para instrumentos láser y ópticos en Radiantis. Antes, bootloaders, actualizaciones de firmware firmadas y Ethernet industrial en SCHUNK.",
       "Fuera del trabajo hago pequeñas herramientas que hablan directamente con el hardware, sobre todo dispositivos USB HID de mi propio escritorio, en Rust.",
     ],
     sections: { projects: "Proyectos", lab: "Cosas pequeñas", work: "Experiencia", toolbox: "Herramientas", revisions: "Historial de revisiones" },
@@ -87,6 +93,12 @@ export const ui = {
     source: "Código fuente",
     theme: { light: "Claro", dark: "Oscuro", label: "Tema de color" },
     langLabel: "Idioma",
+    location: "Barcelona, España",
+    entries: (n: number) => `${String(n).padStart(2, "0")} ${n === 1 ? "entrada" : "entradas"}`,
+    fig: {
+      pinout: "Patillaje, vista superior. Sin escala.",
+      timing: "Diagrama de tiempos. Nivel alto significa activo.",
+    },
     notFound: { title: "No encontrado", heading: "No hay nada en esta dirección.", body: "Puede que la página se haya movido.", back: "Volver al inicio" },
     experience: [
       {
@@ -122,8 +134,27 @@ export const ui = {
   },
 } satisfies Record<Lang, unknown>;
 
+/** Lanes of the timing diagram (Fig. 2). Dates are "YYYY-MM"; end null means ongoing. */
+export const timeline = {
+  from: "2019-01",
+  to: "2027-06",
+  lanes: [
+    { label: "UAB", start: "2019-09", end: "2023-06" },
+    { label: "Nadico", start: "2023-07", end: "2023-10" },
+    { label: "SCHUNK", start: "2023-10", end: "2026-04" },
+    { label: "Radiantis", start: "2026-04", end: null },
+  ],
+};
+
+/** Pins of the chip drawing (Fig. 1): left side top to bottom, right side top to bottom. */
+export const pinout = {
+  left: ["C", "C++", "Python", "Rust", "Bash", "SQL"],
+  right: ["STM32", "FreeRTOS", "CAN", "SPI", "I²C", "USB"],
+};
+
 // Newest first. Add a line whenever the site changes in a way worth noting.
 export const revisions = [
+  { rev: "1.2", date: "2026-12-11", note: { en: "Pinout and timing diagrams. Numbered figures for every project.", es: "Diagramas de patillaje y de tiempos. Figuras numeradas en todos los proyectos." } },
   { rev: "1.1", date: "2026-12-11", note: { en: "Light and dark themes. Spanish version.", es: "Temas claro y oscuro. Versión en español." } },
   { rev: "1.0", date: "2026-12-11", note: { en: "First release.", es: "Primera versión." } },
 ];

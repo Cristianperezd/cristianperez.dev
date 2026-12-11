@@ -1,0 +1,130 @@
+---
+import { timeline } from "../data/site";
+
+interface Props {
+  caption: string;
+  nowLabel: string;
+}
+
+const { caption, nowLabel } = Astro.props;
+const months = (ym: string) => {
+  const [y, m] = ym.split("-").map(Number);
+  return y * 12 + (m - 1);
+};
+const from = months(timeline.from);
+const to = months(timeline.to);
+const span = to - from;
+const pct = (m: number) => `${(((m - from) / span) * 100).toFixed(3)}%`;
+
+const now = new Date();
+const nowM = now.getUTCFullYear() * 12 + now.getUTCMonth();
+
+const firstYear = Math.ceil(from / 12);
+const years: number[] = [];
+for (let y = firstYear; y * 12 <= to; y++) years.push(y);
+---
+
+<figure class="plate timing">
+  <div class="grid" aria-hidden="true">
+    <div class="lanes">
+      {
+        timeline.lanes.map((l) => {
+          const s = months(l.start);
+          const e = l.end ? months(l.end) : nowM;
+          return (
+            <div class="lane">
+              <span class="name">{l.label}</span>
+              <span class="track">
+                <span class:list={["sig", { open: !l.end }]} style={`left:${pct(s)};width:calc(${pct(e)} - ${pct(s)})`} />
+                {!l.end && <span class="now" style={`left:${pct(s)}`}>{nowLabel} →</span>}
+              </span>
+            </div>
+          );
+        })
+      }
+      <div class="lane axis">
+        <span class="name"></span>
+        <span class="track">
+          {years.map((y) => <span class="tick" style={`left:${pct(y * 12)}`}>{y % 100 === 0 ? y : `’${String(y).slice(2)}`}</span>)}
+        </span>
+      </div>
+    </div>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .lanes {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.5rem 0.25rem 0;
+  }
+  .lane {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: end;
+    gap: 0.75rem;
+  }
+  .name {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink-2);
+    line-height: 1;
+    padding-bottom: 0.1rem;
+  }
+  .track {
+    position: relative;
+    height: 1.5rem;
+    border-bottom: 1.5px solid var(--ink-2);
+  }
+  .sig {
+    position: absolute;
+    top: 0;
+    bottom: -1.5px;
+    border: 1.5px solid var(--ink);
+    border-bottom: 0;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .sig.open {
+    border-right-style: dashed;
+    border-right-color: var(--accent);
+  }
+  .now {
+    position: absolute;
+    bottom: 0.15rem;
+    transform: translateX(calc(-100% - 0.4rem));
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .axis .track {
+    height: 1.25rem;
+    border-bottom: 0;
+  }
+  .tick {
+    position: absolute;
+    top: 0.2rem;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    color: var(--ink-2);
+  }
+  .tick::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -0.45rem;
+    height: 0.3rem;
+    border-left: 1px solid var(--ink-2);
+  }
+  @media (max-width: 30rem) {
+    .lane {
+      grid-template-columns: 4.25rem minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+    .tick:nth-child(even) {
+      visibility: hidden;
+    }
+  }
+</style>

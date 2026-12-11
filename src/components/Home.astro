@@ -1,7 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
+import Chip from "./Chip.astro";
+import Timing from "./Timing.astro";
 import { site, ui, localePath, type Lang } from "../data/site";
-import { getProjects, slugOf } from "../lib/projects";
+import { getProjects, slugOf, type Project } from "../lib/projects";
 
 interface Props {
   lang: Lang;
@@ -12,18 +14,26 @@ const t = ui[lang];
 const projects = await getProjects(lang, "project");
 const lab = await getProjects(lang, "lab");
 const [featured, ...rest] = projects;
-const href = (p: (typeof projects)[number]) => localePath(lang, `/projects/${slugOf(p)}/`);
+const href = (p: Project) => localePath(lang, `/projects/${slugOf(p)}/`);
 ---
 
 <Base lang={lang}>
-  <section class="intro">
-    <h1>{site.name}</h1>
-    <p class="lede">{t.lede[0]}</p>
-    <p class="lede muted">{t.lede[1]}</p>
+  <section class="cover">
+    <div class="cover-text">
+      <p class="mono kicker"><span class="dot" aria-hidden="true"></span>{t.role} · {t.location}</p>
+      <h1>{site.name}</h1>
+      <p class="lede">{t.lede[0]}</p>
+      <p class="lede muted">{t.lede[1]}</p>
+    </div>
+    <div class="cover-fig">
+      <Chip caption={t.fig.pinout} />
+    </div>
   </section>
 
   <section class="section" aria-labelledby="s-projects">
-    <h2 class="section-head" id="s-projects"><span class="num">1</span>{t.sections.projects}</h2>
+    <h2 class="section-head" id="s-projects">
+      <span class="num">1</span>{t.sections.projects}<span class="count">{t.entries(projects.length)}</span>
+    </h2>
 
     {
       featured && (
@@ -35,9 +45,12 @@ const href = (p: (typeof projects)[number]) => localePath(lang, `/projects/${slu
             </h3>
             <p>{featured.data.summary}</p>
             {featured.data.image && (
-              <a href={href(featured)} class="figure shot" tabindex="-1" aria-hidden="true">
-                <img src={featured.data.image.src} width={featured.data.image.width} height={featured.data.image.height} alt="" loading="eager" />
-              </a>
+              <figure class="figure shot">
+                <a href={href(featured)} class="frame" tabindex="-1">
+                  <img src={featured.data.image.src} width={featured.data.image.width} height={featured.data.image.height} alt={featured.data.imageAlt ?? ""} loading="eager" />
+                </a>
+                {featured.data.imageAlt && <figcaption>{featured.data.imageAlt}</figcaption>}
+              </figure>
             )}
             <p class="mono muted stack">{featured.data.stack.join(" · ")}</p>
           </div>
@@ -49,12 +62,22 @@ const href = (p: (typeof projects)[number]) => localePath(lang, `/projects/${slu
       rest.map((p) => (
         <article class="row">
           <div class="label">{p.data.year}</div>
-          <div>
-            <h3>
-              <a href={href(p)}>{p.data.title}</a>
-            </h3>
-            <p>{p.data.summary}</p>
-            <p class="mono muted stack">{p.data.stack.join(" · ")}</p>
+          <div class:list={["split", { "has-img": p.data.image }]}>
+            <div>
+              <h3>
+                <a href={href(p)}>{p.data.title}</a>
+              </h3>
+              <p>{p.data.summary}</p>
+              <p class="mono muted stack">{p.data.stack.join(" · ")}</p>
+            </div>
+            {p.data.image && (
+              <figure class="figure">
+                <a href={href(p)} class="frame" tabindex="-1">
+                  <img src={p.data.image.src} width={p.data.image.width} height={p.data.image.height} alt={p.data.imageAlt ?? ""} loading="lazy" />
+                </a>
+                {p.data.imageAlt && <figcaption>{p.data.imageAlt}</figcaption>}
+              </figure>
+            )}
           </div>
         </article>
       ))
@@ -64,7 +87,9 @@ const href = (p: (typeof projects)[number]) => localePath(lang, `/projects/${slu
   {
     lab.length > 0 && (
       <section class="section" aria-labelledby="s-lab">
-        <h2 class="section-head" id="s-lab"><span class="num">1.1</span>{t.sections.lab}</h2>
+        <h2 class="section-head" id="s-lab">
+          <span class="num">1.1</span>{t.sections.lab}<span class="count">{t.entries(lab.length)}</span>
+        </h2>
         <ul class="lab">
           {lab.map((p) => (
             <li class="row">
@@ -81,7 +106,13 @@ const href = (p: (typeof projects)[number]) => localePath(lang, `/projects/${slu
   }
 
   <section class="section" aria-labelledby="s-work">
-    <h2 class="section-head" id="s-work"><span class="num">2</span>{t.sections.work}</h2>
+    <h2 class="section-head" id="s-work">
+      <span class="num">2</span>{t.sections.work}<span class="count">{t.entries(t.experience.length + 1)}</span>
+    </h2>
+    <div class="row">
+      <div class="label"></div>
+      <Timing caption={t.fig.timing} nowLabel={t.now} />
+    </div>
     {
       t.experience.map((e) => (
         <div class="row">
@@ -105,7 +136,9 @@ const href = (p: (typeof projects)[number]) => localePath(lang, `/projects/${slu
   </section>
 
   <section class="section" aria-labelledby="s-tools">
-    <h2 class="section-head" id="s-tools"><span class="num">3</span>{t.sections.toolbox}</h2>
+    <h2 class="section-head" id="s-tools">
+      <span class="num">3</span>{t.sections.toolbox}
+    </h2>
     {
       t.toolbox.map((x) => (
         <div class="row tight">
@@ -118,24 +151,51 @@ const href = (p: (typeof projects)[number]) => localePath(lang, `/projects/${slu
 </Base>
 
 <style>
-  .intro {
-    margin-top: 3.5rem;
-    max-width: calc(var(--label) + var(--measure));
+  .cover {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .kicker {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    color: var(--ink-2);
+  }
+  .dot {
+    flex: none;
+    margin-top: 0.45em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
   }
   h1 {
-    font-size: clamp(2rem, 5vw, 2.75rem);
-    line-height: 1.1;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin: 0 0 1.25rem;
+    font-size: clamp(2.5rem, 7vw, 4.25rem);
+    line-height: 1;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    margin: 0 0 1.5rem;
   }
   .lede {
     font-size: 1.1875rem;
-    max-width: 38rem;
+    max-width: 34rem;
     margin: 0 0 0.75rem;
   }
+  @media (max-width: 52rem) {
+    .cover {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cover-fig {
+      max-width: 24rem;
+    }
+  }
   h3 {
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     font-weight: 650;
     margin: 0 0 0.25rem;
   }
@@ -156,8 +216,19 @@ const href = (p: (typeof projects)[number]) => localePath(lang, `/projects/${slu
     margin-top: 0.5rem;
   }
   .shot {
-    display: block;
     margin-top: 1rem;
+  }
+  .split.has-img {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (max-width: 44rem) {
+    .split.has-img {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
   }
   .tight {
     padding: 0.5rem 0;

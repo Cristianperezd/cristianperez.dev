@@ -32,7 +32,10 @@ const d = project.data;
     {
       d.image && (
         <figure class="figure shot">
-          <img src={d.image.src} width={d.image.width} height={d.image.height} alt={d.imageAlt ?? ""} />
+          <span class="frame">
+            <img src={d.image.src} width={d.image.width} height={d.image.height} alt={d.imageAlt ?? ""} />
+          </span>
+          {d.imageAlt && <figcaption>{d.imageAlt}</figcaption>}
         </figure>
       )
     }
