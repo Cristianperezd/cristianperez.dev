@@ -1,51 +1,129 @@
+export const languages = ["en", "es"] as const;
+export type Lang = (typeof languages)[number];
+export const defaultLang: Lang = "en";
+
 export const site = {
   name: "Cristian Pérez Díaz",
-  role: "Embedded software engineer",
-  location: "Barcelona",
   links: [
     { label: "GitHub", href: "https://github.com/Cristianperezd" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/cristianperezdiaz" },
   ],
 };
 
-export const experience = [
-  {
-    from: "2026",
-    to: "now",
-    role: "Embedded Software Engineer",
-    company: "Radiantis",
-    note: "Firmware and control software for laser and optical instruments. Leading the redesign of an embedded control system on STM32 and FreeRTOS.",
-  },
-  {
-    from: "2023",
-    to: "2026",
-    role: "Embedded Software Developer",
-    company: "SCHUNK",
-    note: "Firmware for industrial devices on STM32 and netX90. Bootloaders with signed updates (SHA-256, RSA-PSS), PROFINET and EtherNet/IP, a port from TI C2000 to STM32H7.",
-  },
-  {
-    from: "2023",
-    to: "2023",
-    role: "Software Developer",
-    company: "Nadico",
-    note: "Python automation and Grafana dashboards on Elasticsearch, after a short internship building SharePoint sites.",
-  },
-];
+/** "/projects/x/" -> "/es/projects/x/" for Spanish, unchanged for English. */
+export function localePath(lang: Lang, path: string) {
+  return lang === defaultLang ? path : `/${lang}${path}`;
+}
 
-export const education = {
-  degree: "BSc Computer Engineering, software specialization",
-  school: "Universitat Autònoma de Barcelona",
-  years: "2019 – 2023",
-};
+/** Strips the language prefix: "/es/projects/x/" -> "/projects/x/". */
+export function basePath(pathname: string) {
+  const m = pathname.match(/^\/(es)(\/.*)?$/);
+  return m ? m[2] || "/" : pathname;
+}
 
-export const toolbox = [
-  { label: "Languages", items: "C, C++, Python, Rust, Bash, SQL" },
-  { label: "Targets", items: "STM32, ARM Cortex-M, netX90, FreeRTOS, embedded Linux" },
-  { label: "Buses", items: "SPI, I²C, UART, CAN, USB, Ethernet, PROFINET, EtherNet/IP" },
-  { label: "Bench", items: "J-Link, GDB, Git, GitLab, Azure DevOps" },
-];
+export const ui = {
+  en: {
+    role: "Embedded software engineer",
+    description: "Cristian Pérez Díaz, embedded software engineer in Barcelona.",
+    lede: [
+      "Embedded software engineer in Barcelona. I write firmware for laser and optical instruments at Radiantis. Before that, bootloaders, signed firmware updates and industrial Ethernet at SCHUNK.",
+      "Outside work I build small tools that talk to hardware directly, mostly USB HID devices on my own desk, in Rust.",
+    ],
+    sections: { projects: "Projects", lab: "Small things", work: "Work", toolbox: "Toolbox", revisions: "Revision history" },
+    revCols: ["Rev", "Date", "Change"],
+    now: "now",
+    allProjects: "All projects",
+    meta: { year: "Year", stack: "Stack", source: "Source" },
+    colophon: "Static HTML, built with Astro, served by Cloudflare. Set in Public Sans and IBM Plex Mono.",
+    source: "Source",
+    theme: { light: "Light", dark: "Dark", label: "Color theme" },
+    langLabel: "Language",
+    notFound: { title: "Not found", heading: "Nothing at this address.", body: "The page may have moved.", back: "Back to the start" },
+    experience: [
+      {
+        years: "2026–now",
+        role: "Embedded Software Engineer",
+        company: "Radiantis",
+        note: "Firmware and control software for laser and optical instruments. Leading the redesign of an embedded control system on STM32 and FreeRTOS.",
+      },
+      {
+        years: "2023–2026",
+        role: "Embedded Software Developer",
+        company: "SCHUNK",
+        note: "Firmware for industrial devices on STM32 and netX90. Bootloaders with signed updates (SHA-256, RSA-PSS), PROFINET and EtherNet/IP, a port from TI C2000 to STM32H7.",
+      },
+      {
+        years: "2023",
+        role: "Software Developer",
+        company: "Nadico",
+        note: "Python automation and Grafana dashboards on Elasticsearch, after a short internship building SharePoint sites.",
+      },
+    ],
+    education: {
+      years: "2019–2023",
+      degree: "BSc Computer Engineering, software specialization",
+      school: "Universitat Autònoma de Barcelona",
+    },
+    toolbox: [
+      { label: "Languages", items: "C, C++, Python, Rust, Bash, SQL" },
+      { label: "Targets", items: "STM32, ARM Cortex-M, netX90, FreeRTOS, embedded Linux" },
+      { label: "Buses", items: "SPI, I²C, UART, CAN, USB, Ethernet, PROFINET, EtherNet/IP" },
+      { label: "Bench", items: "J-Link, GDB, Git, GitLab, Azure DevOps" },
+    ],
+  },
+  es: {
+    role: "Ingeniero de software embebido",
+    description: "Cristian Pérez Díaz, ingeniero de software embebido en Barcelona.",
+    lede: [
+      "Ingeniero de software embebido en Barcelona. Escribo firmware para instrumentos láser y ópticos en Radiantis. Antes, bootloaders, actualizaciones de firmware firmadas y Ethernet industrial en SCHUNK.",
+      "Fuera del trabajo hago pequeñas herramientas que hablan directamente con el hardware, sobre todo dispositivos USB HID de mi propio escritorio, en Rust.",
+    ],
+    sections: { projects: "Proyectos", lab: "Cosas pequeñas", work: "Experiencia", toolbox: "Herramientas", revisions: "Historial de revisiones" },
+    revCols: ["Rev", "Fecha", "Cambio"],
+    now: "actual",
+    allProjects: "Todos los proyectos",
+    meta: { year: "Año", stack: "Tecnologías", source: "Código" },
+    colophon: "HTML estático, hecho con Astro y servido por Cloudflare. Tipografías Public Sans e IBM Plex Mono.",
+    source: "Código fuente",
+    theme: { light: "Claro", dark: "Oscuro", label: "Tema de color" },
+    langLabel: "Idioma",
+    notFound: { title: "No encontrado", heading: "No hay nada en esta dirección.", body: "Puede que la página se haya movido.", back: "Volver al inicio" },
+    experience: [
+      {
+        years: "2026–actual",
+        role: "Ingeniero de software embebido",
+        company: "Radiantis",
+        note: "Firmware y software de control para instrumentos láser y ópticos. Lidero el rediseño de un sistema de control embebido sobre STM32 y FreeRTOS.",
+      },
+      {
+        years: "2023–2026",
+        role: "Desarrollador de software embebido",
+        company: "SCHUNK",
+        note: "Firmware para dispositivos industriales sobre STM32 y netX90. Bootloaders con actualizaciones firmadas (SHA-256, RSA-PSS), PROFINET y EtherNet/IP, y una migración de TI C2000 a STM32H7.",
+      },
+      {
+        years: "2023",
+        role: "Desarrollador de software",
+        company: "Nadico",
+        note: "Automatización con Python y dashboards de Grafana sobre Elasticsearch, después de unas prácticas cortas haciendo sitios de SharePoint.",
+      },
+    ],
+    education: {
+      years: "2019–2023",
+      degree: "Grado en Ingeniería Informática, mención en Ingeniería del Software",
+      school: "Universitat Autònoma de Barcelona",
+    },
+    toolbox: [
+      { label: "Lenguajes", items: "C, C++, Python, Rust, Bash, SQL" },
+      { label: "Plataformas", items: "STM32, ARM Cortex-M, netX90, FreeRTOS, Linux embebido" },
+      { label: "Buses", items: "SPI, I²C, UART, CAN, USB, Ethernet, PROFINET, EtherNet/IP" },
+      { label: "Banco", items: "J-Link, GDB, Git, GitLab, Azure DevOps" },
+    ],
+  },
+} satisfies Record<Lang, unknown>;
 
 // Newest first. Add a line whenever the site changes in a way worth noting.
 export const revisions = [
-  { rev: "1.0", date: "2026-12-11", note: "First release." },
+  { rev: "1.1", date: "2026-12-11", note: { en: "Light and dark themes. Spanish version.", es: "Temas claro y oscuro. Versión en español." } },
+  { rev: "1.0", date: "2026-12-11", note: { en: "First release.", es: "Primera versión." } },
 ];

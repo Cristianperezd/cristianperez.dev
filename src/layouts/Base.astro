@@ -1,38 +1,66 @@
 ---
 import "../styles/global.css";
-import { site, revisions } from "../data/site";
+import { site, ui, revisions, languages, localePath, basePath, type Lang } from "../data/site";
 
 interface Props {
+  lang: Lang;
   title?: string;
   description?: string;
 }
 
-const { title, description = `${site.name}, ${site.role.toLowerCase()} in ${site.location}.` } = Astro.props;
+const { lang, title } = Astro.props;
+const t = ui[lang];
+const description = Astro.props.description ?? t.description;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
-const isHome = Astro.url.pathname === "/";
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = basePath(Astro.url.pathname);
+const isHome = path === "/";
+const canonical = new URL(localePath(lang, path), Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(localePath(l, path), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
   </head>
   <body>
     <header class="wrap top">
-      <a href="/" class="mono home" aria-current={isHome ? "page" : undefined}>cristianperez.dev</a>
-      <nav class="mono" aria-label="Elsewhere">
-        {site.links.map((l) => <a href={l.href}>{l.label}</a>)}
-      </nav>
+      <a href={localePath(lang, "/")} class="mono home" aria-current={isHome ? "page" : undefined}>cristianperez.dev</a>
+      <div class="controls mono">
+        <nav aria-label="Elsewhere">
+          {site.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+        <div class="switch" role="group" aria-label={t.langLabel}>
+          {
+            languages.map((l) => (
+              <a href={localePath(l, path)} hreflang={l} lang={l} aria-current={l === lang ? "true" : undefined}>
+                {l.toUpperCase()}
+              </a>
+            ))
+          }
+        </div>
+        <div class="switch" role="group" aria-label={t.theme.label} id="theme-switch" hidden>
+          <button type="button" data-theme-value="light">{t.theme.light}</button>
+          <button type="button" data-theme-value="dark">{t.theme.dark}</button>
+        </div>
+      </div>
     </header>
 
     <main class="wrap">
@@ -40,22 +68,48 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
 
     <footer class="wrap foot">
-      <h2 class="section-head"><span class="num">R</span>Revision history</h2>
+      <h2 class="section-head"><span class="num">R</span>{t.sections.revisions}</h2>
       <table class="revs mono">
         <thead>
-          <tr><th>Rev</th><th>Date</th><th>Change</th></tr>
+          <tr>{t.revCols.map((c) => <th>{c}</th>)}</tr>
         </thead>
         <tbody>
           {revisions.map((r) => (
-            <tr><td>{r.rev}</td><td>{r.date}</td><td>{r.note}</td></tr>
+            <tr><td>{r.rev}</td><td>{r.date}</td><td>{r.note[lang]}</td></tr>
           ))}
         </tbody>
       </table>
       <p class="mono muted colophon">
-        Static HTML, built with Astro, served by Cloudflare. Set in Public Sans and IBM Plex Mono.{" "}
-        <a href="https://github.com/Cristianperezd/cristianperez.dev">Source</a>.
+        {t.colophon}{" "}
+        <a href="https://github.com/Cristianperezd/cristianperez.dev">{t.source}</a>.
       </p>
     </footer>
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const group = document.getElementById("theme-switch");
+        const media = matchMedia("(prefers-color-scheme: dark)");
+        const current = () => root.dataset.theme || (media.matches ? "dark" : "light");
+        const sync = () => {
+          for (const b of group.querySelectorAll("button")) {
+            b.setAttribute("aria-pressed", String(b.dataset.themeValue === current()));
+          }
+        };
+        group.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          root.dataset.theme = b.dataset.themeValue;
+          try {
+            localStorage.setItem("theme", b.dataset.themeValue);
+          } catch {}
+          sync();
+        });
+        media.addEventListener("change", sync);
+        group.hidden = false;
+        sync();
+      })();
+    </script>
   </body>
 </html>
 
@@ -64,7 +118,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 1rem;
+    gap: 0.75rem 1rem;
     flex-wrap: wrap;
     padding-top: 1.25rem;
     padding-bottom: 1.25rem;
@@ -73,9 +127,44 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     text-decoration: none;
     font-weight: 500;
   }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+  }
   nav {
     display: flex;
     gap: 1.25rem;
+  }
+  .switch {
+    display: flex;
+    border: 1px solid var(--rule);
+  }
+  .switch[hidden] {
+    display: none;
+  }
+  .switch a,
+  .switch button {
+    font: inherit;
+    color: var(--ink-2);
+    background: none;
+    border: 0;
+    padding: 0.1rem 0.5rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .switch > * + * {
+    border-left: 1px solid var(--rule);
+  }
+  .switch a:hover,
+  .switch button:hover {
+    color: var(--ink);
+  }
+  .switch [aria-current="true"],
+  .switch [aria-pressed="true"] {
+    color: var(--paper);
+    background: var(--ink);
   }
   .foot {
     margin-top: 5rem;

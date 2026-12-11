@@ -1,0 +1,170 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, ui, localePath, type Lang } from "../data/site";
+import { getProjects, slugOf } from "../lib/projects";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const projects = await getProjects(lang, "project");
+const lab = await getProjects(lang, "lab");
+const [featured, ...rest] = projects;
+const href = (p: (typeof projects)[number]) => localePath(lang, `/projects/${slugOf(p)}/`);
+---
+
+<Base lang={lang}>
+  <section class="intro">
+    <h1>{site.name}</h1>
+    <p class="lede">{t.lede[0]}</p>
+    <p class="lede muted">{t.lede[1]}</p>
+  </section>
+
+  <section class="section" aria-labelledby="s-projects">
+    <h2 class="section-head" id="s-projects"><span class="num">1</span>{t.sections.projects}</h2>
+
+    {
+      featured && (
+        <article class="row featured">
+          <div class="label">{featured.data.year}</div>
+          <div>
+            <h3>
+              <a href={href(featured)}>{featured.data.title}</a>
+            </h3>
+            <p>{featured.data.summary}</p>
+            {featured.data.image && (
+              <a href={href(featured)} class="figure shot" tabindex="-1" aria-hidden="true">
+                <img src={featured.data.image.src} width={featured.data.image.width} height={featured.data.image.height} alt="" loading="eager" />
+              </a>
+            )}
+            <p class="mono muted stack">{featured.data.stack.join(" · ")}</p>
+          </div>
+        </article>
+      )
+    }
+
+    {
+      rest.map((p) => (
+        <article class="row">
+          <div class="label">{p.data.year}</div>
+          <div>
+            <h3>
+              <a href={href(p)}>{p.data.title}</a>
+            </h3>
+            <p>{p.data.summary}</p>
+            <p class="mono muted stack">{p.data.stack.join(" · ")}</p>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  {
+    lab.length > 0 && (
+      <section class="section" aria-labelledby="s-lab">
+        <h2 class="section-head" id="s-lab"><span class="num">1.1</span>{t.sections.lab}</h2>
+        <ul class="lab">
+          {lab.map((p) => (
+            <li class="row">
+              <div class="label">{p.data.year}</div>
+              <div>
+                <a href={p.data.link ?? p.data.repo ?? href(p)}>{p.data.title}</a>
+                <span class="muted"> · {p.data.summary}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="section" aria-labelledby="s-work">
+    <h2 class="section-head" id="s-work"><span class="num">2</span>{t.sections.work}</h2>
+    {
+      t.experience.map((e) => (
+        <div class="row">
+          <div class="label">{e.years}</div>
+          <div>
+            <h3>
+              {e.role}, <span class="company">{e.company}</span>
+            </h3>
+            <p>{e.note}</p>
+          </div>
+        </div>
+      ))
+    }
+    <div class="row">
+      <div class="label">{t.education.years}</div>
+      <div>
+        <h3>{t.education.degree}</h3>
+        <p>{t.education.school}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="s-tools">
+    <h2 class="section-head" id="s-tools"><span class="num">3</span>{t.sections.toolbox}</h2>
+    {
+      t.toolbox.map((x) => (
+        <div class="row tight">
+          <div class="label">{x.label}</div>
+          <div>{x.items}</div>
+        </div>
+      ))
+    }
+  </section>
+</Base>
+
+<style>
+  .intro {
+    margin-top: 3.5rem;
+    max-width: calc(var(--label) + var(--measure));
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.25rem;
+  }
+  .lede {
+    font-size: 1.1875rem;
+    max-width: 38rem;
+    margin: 0 0 0.75rem;
+  }
+  h3 {
+    font-size: 1.0625rem;
+    font-weight: 650;
+    margin: 0 0 0.25rem;
+  }
+  h3 a {
+    text-decoration: none;
+  }
+  h3 a:hover {
+    text-decoration: underline;
+  }
+  .company {
+    font-weight: 400;
+  }
+  .row p {
+    margin: 0;
+    max-width: var(--measure);
+  }
+  .row .stack {
+    margin-top: 0.5rem;
+  }
+  .shot {
+    display: block;
+    margin-top: 1rem;
+  }
+  .tight {
+    padding: 0.5rem 0;
+  }
+  .lab {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>

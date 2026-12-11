@@ -6,7 +6,7 @@ stack: [Rust, USB HID, reverse engineering]
 repo: https://github.com/Cristianperezd/rem83-led
 link: https://github.com/Cristianperezd/rem83-led/releases/latest
 linkLabel: Download
-image: ../../assets/projects/rem83-led.png
+image: ../../../assets/projects/rem83-led.png
 imageAlt: REM83 LED window with a rainbow preview of the keyboard and a grid of lighting effects
 order: 2
 ---

@@ -6,7 +6,7 @@ stack: [Python, Pygame, Stable Baselines 3, Pyodide]
 repo: https://github.com/Cristianperezd/TFG-Snake
 link: https://cristianperezd.github.io/TFG-Snake/
 linkLabel: Play in the browser
-image: ../../assets/projects/snake-astar.gif
+image: ../../../assets/projects/snake-astar.gif
 imageAlt: The A* agent playing Snake, with its planned path drawn on the board
 order: 3
 ---

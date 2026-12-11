@@ -6,7 +6,7 @@ stack: [Rust, USB HID, Win32]
 repo: https://github.com/Cristianperezd/deskgear
 link: https://github.com/Cristianperezd/deskgear/releases/latest
 linkLabel: Download
-image: ../../assets/projects/deskgear-taskbar.png
+image: ../../../assets/projects/deskgear-taskbar.png
 imageAlt: Headset at 83% and mouse at 42% shown as numbers in the Windows taskbar, with a red muted-mic icon
 order: 1
 ---
