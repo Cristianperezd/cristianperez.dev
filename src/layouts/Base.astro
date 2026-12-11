@@ -161,10 +161,13 @@ const canonical = new URL(localePath(lang, path), Astro.site);
   .switch button:hover {
     color: var(--ink);
   }
-  .switch [aria-current="true"],
-  .switch [aria-pressed="true"] {
+  .switch a[aria-current="true"],
+  .switch button[aria-pressed="true"],
+  .switch a[aria-current="true"]:hover,
+  .switch button[aria-pressed="true"]:hover {
     color: var(--paper);
     background: var(--ink);
+    cursor: default;
   }
   .foot {
     margin-top: 5rem;
