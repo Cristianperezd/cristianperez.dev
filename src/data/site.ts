@@ -27,7 +27,7 @@ export const ui = {
     description: "Cristian Pérez Díaz, embedded software engineer in Barcelona.",
     lede: [
       "I write firmware for laser and optical instruments at Radiantis. Before that, bootloaders, signed firmware updates and industrial Ethernet at SCHUNK.",
-      "Outside work I build small tools that talk to hardware directly, mostly USB HID devices on my own desk, in Rust.",
+      "I also build and maintain open-source desktop tools in Rust.",
     ],
     sections: { projects: "Projects", lab: "Small things", work: "Work", toolbox: "Toolbox", revisions: "Revision history" },
     revCols: ["Rev", "Date", "Change"],
@@ -82,7 +82,7 @@ export const ui = {
     description: "Cristian Pérez Díaz, ingeniero de software embebido en Barcelona.",
     lede: [
       "Escribo firmware para instrumentos láser y ópticos en Radiantis. Antes, bootloaders, actualizaciones de firmware firmadas y Ethernet industrial en SCHUNK.",
-      "Fuera del trabajo hago pequeñas herramientas que hablan directamente con el hardware, sobre todo dispositivos USB HID de mi propio escritorio, en Rust.",
+      "También desarrollo y mantengo herramientas de escritorio de código abierto en Rust.",
     ],
     sections: { projects: "Proyectos", lab: "Cosas pequeñas", work: "Experiencia", toolbox: "Herramientas", revisions: "Historial de revisiones" },
     revCols: ["Rev", "Fecha", "Cambio"],
