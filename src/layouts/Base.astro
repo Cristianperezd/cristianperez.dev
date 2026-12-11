@@ -1,0 +1,113 @@
+---
+import "../styles/global.css";
+import { site, revisions } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = `${site.name}, ${site.role.toLowerCase()} in ${site.location}.` } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const isHome = Astro.url.pathname === "/";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <header class="wrap top">
+      <a href="/" class="mono home" aria-current={isHome ? "page" : undefined}>cristianperez.dev</a>
+      <nav class="mono" aria-label="Elsewhere">
+        {site.links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="wrap foot">
+      <h2 class="section-head"><span class="num">R</span>Revision history</h2>
+      <table class="revs mono">
+        <thead>
+          <tr><th>Rev</th><th>Date</th><th>Change</th></tr>
+        </thead>
+        <tbody>
+          {revisions.map((r) => (
+            <tr><td>{r.rev}</td><td>{r.date}</td><td>{r.note}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mono muted colophon">
+        Static HTML, built with Astro, served by Cloudflare. Set in Public Sans and IBM Plex Mono.{" "}
+        <a href="https://github.com/Cristianperezd/cristianperez.dev">Source</a>.
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+  .home {
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav {
+    display: flex;
+    gap: 1.25rem;
+  }
+  .foot {
+    margin-top: 5rem;
+    padding-bottom: 3rem;
+  }
+  .revs {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: calc(var(--label) + var(--measure));
+  }
+  .revs th,
+  .revs td {
+    text-align: left;
+    padding: 0.35rem 1.5rem 0.35rem 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .revs th {
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .revs td:first-child,
+  .revs th:first-child {
+    width: 3.5rem;
+  }
+  .revs td:nth-child(2),
+  .revs th:nth-child(2) {
+    width: 7.5rem;
+    white-space: nowrap;
+  }
+  .colophon {
+    margin-top: 1.5rem;
+    max-width: var(--measure);
+  }
+</style>
