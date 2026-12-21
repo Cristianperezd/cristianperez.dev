@@ -8,7 +8,7 @@ link: https://cristianperezd.github.io/TFG-Snake/
 linkLabel: Jugar en el navegador
 image: ../../../assets/projects/snake-astar.gif
 imageAlt: El agente A* jugando a Snake, con su camino planificado dibujado sobre el tablero
-order: 3
+order: 4
 ---
 
 Trabajo de Fin de Grado de Ingeniería Informática en la Universitat Autònoma de Barcelona. Cada agente jugó 50 partidas en un tablero de 25×25:
