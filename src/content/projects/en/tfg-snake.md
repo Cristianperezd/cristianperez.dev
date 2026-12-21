@@ -8,7 +8,7 @@ link: https://cristianperezd.github.io/TFG-Snake/
 linkLabel: Play in the browser
 image: ../../../assets/projects/snake-astar.gif
 imageAlt: The A* agent playing Snake, with its planned path drawn on the board
-order: 3
+order: 4
 ---
 
 Bachelor's thesis in Computer Engineering at the Universitat Autònoma de Barcelona. Each agent played 50 games on a 25×25 board:

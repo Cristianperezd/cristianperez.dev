@@ -154,6 +154,7 @@ export const pinout = {
 
 // Newest first. Add a line whenever the site changes in a way worth noting.
 export const revisions = [
+  { rev: "1.3", date: "2026-12-21", note: { en: "Pulsepad added. REM83 LED updated with profiles and a new screenshot.", es: "Añadido Pulsepad. REM83 LED actualizado con perfiles y una captura nueva." } },
   { rev: "1.2", date: "2026-12-11", note: { en: "Pinout and timing diagrams. Numbered figures for every project.", es: "Diagramas de patillaje y de tiempos. Figuras numeradas en todos los proyectos." } },
   { rev: "1.1", date: "2026-12-11", note: { en: "Light and dark themes. Spanish version.", es: "Temas claro y oscuro. Versión en español." } },
   { rev: "1.0", date: "2026-12-11", note: { en: "First release.", es: "Primera versión." } },
