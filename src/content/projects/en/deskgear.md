@@ -13,7 +13,7 @@ order: 1
 
 I wanted to see my headset and mouse battery without keeping Logitech G HUB and another vendor app open all day. deskgear reads the battery straight from the USB receivers and draws it as a number in the taskbar.
 
-- One ~400 KB native executable, about 3 MB of memory. No services, no runtime.
+- One ~600 KB native executable, about 5 MB of private memory. No services, no runtime.
 - Read-only: it never changes device settings.
 - Shows the headset's own mute button, which Windows normally can't see.
 - Learns how fast *your* battery drains to estimate the time left, and ignores small voltage upticks so the number only goes down.

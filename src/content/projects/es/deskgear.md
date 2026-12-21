@@ -13,7 +13,7 @@ order: 1
 
 Quería ver la batería de los cascos y del ratón sin tener Logitech G HUB y otra app del fabricante abiertas todo el día. deskgear lee la batería directamente de los receptores USB y la muestra como un número en la barra de tareas.
 
-- Un único ejecutable nativo de ~400 KB que usa unos 3 MB de memoria. Sin servicios ni runtime.
+- Un único ejecutable nativo de ~600 KB que usa unos 5 MB de memoria privada. Sin servicios ni runtime.
 - Solo lectura: nunca cambia la configuración de los dispositivos.
 - Muestra el botón de silencio de los propios cascos, que Windows normalmente no ve.
 - Aprende lo rápido que se descarga *tu* batería para estimar el tiempo restante, e ignora pequeñas subidas de voltaje para que el número solo baje.
