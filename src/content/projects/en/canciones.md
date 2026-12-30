@@ -1,5 +1,5 @@
 ---
-title: Año arriba, año abajo
+title: Me suena
 summary: Music quiz for a TV and up to 20 phones. Songs start with only the rhythm, and the sooner you guess, the more points you get. In Spanish.
 year: 2026
 kind: lab

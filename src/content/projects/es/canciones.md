@@ -1,5 +1,5 @@
 ---
-title: Año arriba, año abajo
+title: Me suena
 summary: Juego musical para una tele y hasta 20 móviles. Las canciones empiezan solo con el ritmo y, cuanto antes las adivinas, más puntos dan.
 year: 2026
 kind: lab
